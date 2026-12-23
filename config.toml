@@ -30,7 +30,7 @@ autostart = [
 ]
 # xwayland = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
-xwayland_native_resolution = true
+# xwayland_native_resolution = true
 # Umbriel announces the X11 interface scale and cursor theme through XSETTINGS.
 # Turn this off to run your own manager, such as xsettingsd.
 # xwayland_xsettings = false
@@ -85,8 +85,10 @@ focus_on_activate = true
 # Blur uses a smaller radius than the built-in default.
 # https://docs.noctalia.dev/umbriel/appearance/
 #
+[appearance]
+border_width = 0
+
 [appearance.blur]
-radius = 3
 
 # Applications using ext_background_effect_v1 ask for blur on their own surface.
 # Set to false to ignore their requests by default; window rules can override it.
@@ -123,6 +125,9 @@ minimize_glyph_hover = "#3DAEE9FF"
 # Choose the background color shown if the lock screen takes too long to appear.
 # [colors]
 # backdrop = "#000000FF"
+
+[colors.border]
+focused = "#00000000"
 
 # ==============================================================================
 # Effects
@@ -245,8 +250,8 @@ numlock_toggle = true
 # "Mod+K" = "window-focus-up"
 # "Mod+L" = "window-focus-right"
 # "Mod+F1" = "window-focus-next"
-"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold all", repeat = false }
-"Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold all reverse", repeat = false }
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold workspace", repeat = false }
+"Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold workspace reverse", repeat = false }
 # "Mod+Shift+Left" = "column-move-left"
 # "Mod+Shift+Down" = "window-move-down"
 # "Mod+Shift+Up" = "window-move-up"
@@ -560,6 +565,7 @@ titles = true # Window title along the bottom of each card.
 close_buttons = true # Close button on each card.
 right_button_pan = true # Drag with the right button to navigate, like the middle button.
 
+
 # Optional window overview preferences. all_outputs = true gathers windows on
 # the invoking screen; false keeps each monitor's windows on their own screen.
 [overview.spread]
@@ -619,3 +625,4 @@ action = "overview-open spread"
 mode = "1920x1080@144.002"
 scale = 1.2000000000000002
 vrr = "always"
+
