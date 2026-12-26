@@ -42,7 +42,7 @@ autostart = [
 # Modal dialogs hang on their parent window and follow it. Turn this off to keep them ordinary windows.
 # attach_modal_dialogs = false
 # Allow application activation requests to focus windows even without a trusted activation token.
-focus_on_activate = true
+focus_on_activate = false
 
 # ==============================================================================
 # Lid events
@@ -86,7 +86,8 @@ focus_on_activate = true
 # https://docs.noctalia.dev/umbriel/appearance/
 #
 [appearance]
-border_width = 0
+border_width = 2
+corner_radius = 0
 
 [appearance.blur]
 
@@ -126,8 +127,8 @@ minimize_glyph_hover = "#3DAEE9FF"
 # [colors]
 # backdrop = "#000000FF"
 
-[colors.border]
-focused = "#00000000"
+# [colors.border]
+# focused = "#00000000"
 
 # ==============================================================================
 # Effects
@@ -223,7 +224,7 @@ numlock_toggle = true
 "Mod+E" = { action = "spawn dolphin", repeat = false }
 "Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
-"Mod" = "spawn noctalia msg panel-toggle launcher"
+# "Mod" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
@@ -245,6 +246,17 @@ numlock_toggle = true
 "Mod+Down" = { action = "window-set-region bottom", repeat = false }
 "Mod+Up" = { action = "window-set-region top", repeat = false }
 "Mod+Right" = { action = "window-set-region right", repeat = false }
+"Mod+Shift+Left" = { action = "window-set-region top_left", repeat = false }
+"Mod+Shift+Right" = { action = "window-set-region top_right", repeat = false }
+"Mod+Ctrl+Left" = { action = "window-set-region bottom_left", repeat = false }
+"Mod+Ctrl+Right" = { action = "window-set-region bottom_right", repeat = false }
+"Mod+Backspace" = { action = "window-clear-region", repeat = false }
+"Mod+C" = { action = "window-center", repeat = false }
+"Mod+Tab" = { action = "window-focus-last", repeat = false }
+"Mod+Ctrl+Alt+Right" = "window-modify-primary-extent +0.05"
+"Mod+Ctrl+Alt+Left" = "window-modify-primary-extent -0.05"
+"Mod+Ctrl+Alt+Down" = "window-modify-secondary-extent +0.05"
+"Mod+Ctrl+Alt+Up" = "window-modify-secondary-extent -0.05"
 # "Mod+H" = "window-focus-left"
 # "Mod+J" = "window-focus-down"
 # "Mod+K" = "window-focus-up"
@@ -261,9 +273,14 @@ numlock_toggle = true
 # "Mod+T" = { action = "window-toggle-floating", repeat = false }
 # "Mod+Shift+T" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+Page_Down" = { action = "window-minimize", repeat = false }
+"Mod+Shift+Page_Down" = { action = "window-restore-minimized", repeat = false }
+"Mod+D" = { action = "workspace-toggle-show-desktop", repeat = false }
+"Mod+A" = { action = "workspace-arrange dwindle", repeat = false }
+"Mod+slash" = { action = "cheatsheet-toggle", repeat = false }
 # "Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
-"Mod+Home" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Page_Up" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
 # "Mod+R" = "window-cycle-primary-extent"
@@ -325,9 +342,10 @@ numlock_toggle = true
 "Mod+Shift+8" = "window-move-to-workspace --index 8"
 "Mod+Shift+9" = "window-move-to-workspace --index 9"
 # Scratchpad
-# "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
-# "Mod+Alt+Space" = "scratchpad-toggle"
-# "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad", repeat = false }
+# "Mod+Shift+Space" = { action = "window-move-to-scratchpad general", repeat = false }
+# "Mod+Alt+Space" = { action = "scratchpad-toggle general", repeat = false }
+# "Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad general", repeat = false }
+"Mod+grave" = { action = "scratchpad-toggle term", repeat = false }
 # "Mod+Tab" = "scratchpad-focus-next"
 
 # ==============================================================================
@@ -352,8 +370,8 @@ extent_presets = [0.333, 0.5, 0.667]
 # What each drop zone does with a window dropped on it: "region" puts it in the zone's
 # half or quarter, "maximize" maximizes it instead, and "none" leaves the zone empty.
 # The keys are the region names window-set-region uses.
-# [layout.stacking.drop_zone_actions]
-# top = "maximize"
+[layout.stacking.drop_zone_actions]
+top = "maximize"
 
 [layout.scrolling]
 default_extent_fraction = 0.5
@@ -486,6 +504,13 @@ default_pinned = true
 # match.output = "AU Optronics"
 # default_scrolling_extent = 1
 
+# [[scratchpad]]
+# name = "general"
+
+[[scratchpad]]
+name = "term"
+spawn_when_empty = "kitty"
+
 # Named scratchpads can launch an application when toggled while empty.
 # [[scratchpad]]
 # name = "music"
@@ -513,10 +538,10 @@ default_pinned = true
 # windowed_fullscreen = true
 
 # Give scratchpad windows their own border colors.
-# [[window_rule]]
-# match.is_scratchpad = true
-# border_color_focused = "#E5C07BFF"
-# border_color_unfocused = "#5C4A2AFF"
+[[window_rule]]
+match.is_scratchpad = true
+border_color_focused = "#E5C07BFF"
+border_color_unfocused = "#5C4A2AFF"
 
 # Hide enabled title bars only while a window is maximized to edges.
 # [[window_rule]]
@@ -587,10 +612,10 @@ action = "overview-open spread"
 
 # A minimizing floating window fades out while it shrinks toward the bottom
 # center of its output; a restore plays the same timeline back.
-# [animation.windows_minimize]
-# enabled = true
-# curve = "spring:1,1200"
-# scale = 0.5 # 1.0 fades without shrinking.
+[animation.windows_minimize]
+enabled = true
+curve = "spring:1,1200"
+scale = 0.5 # 1.0 fades without shrinking.
 
 # Optional live workspace reveal (see docs/user/animation.md).
 # Add the bundled effects/animation/workspace_wipe/effect.toml to your includes.
@@ -606,8 +631,8 @@ action = "overview-open spread"
 
 # Darken unfocused windows, and unselected cards in the workspace and spread overviews.
 # For translucent unfocused windows, use a window rule with match.is_focused = false and opacity instead.
-# [animation.dim_unfocused]
-# dim = 0.2
+[animation.dim_unfocused]
+dim = 0.15
 
 # Darken the output below a launcher while it is visible:
 # [[layer_rule]]
@@ -623,6 +648,6 @@ action = "overview-open spread"
 
 [output."BOE 0x0C29 0x00000067"]
 mode = "1920x1080@144.002"
-scale = 1.2000000000000002
+scale = 1.1
 vrr = "always"
 
