@@ -26,7 +26,7 @@ files = ["noctalia.toml"]
 [general]
 autostart = [
     "noctalia",
-    "/usr/libexec/kf6/polkit-kde-authentication-agent-1",
+    "/usr/libexec/kf6/polkit-kde-authentication-agent-1"
 ]
 # xwayland = false
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
@@ -86,7 +86,7 @@ focus_on_activate = false
 # https://docs.noctalia.dev/umbriel/appearance/
 #
 [appearance]
-border_width = 2
+border_width = 0
 corner_radius = 0
 
 [appearance.blur]
@@ -108,20 +108,14 @@ buttons = ["minimize", "maximize", "close"] # From the title outward; leave one 
 button_size = 16 # Diameter or side in logical pixels, 1 up to height; -1 derives it from height.
 button_gap = 6 # Space between neighbouring buttons.
 # button_padding = -1 # Space between the button row and the bar edge: -1 matches the space above and below.
-# button_corner_radius = -1 # Follow the window's corner_radius; 0 makes square buttons.
-button_glyph = "always" # X, square, and underscore symbols: "always", "hover" (while hovered or pressed), or "never".
+button_corner_radius = 8 # Circular buttons (half of button_size = 16), Layan style.
+button_glyph = "hover" # X, square, and underscore symbols: "always", "hover" (while hovered or pressed), or "never".
 button_glyph_size = 10 # Symbol side in logical pixels, 1 to 128; -1 spans half the button.
 button_glyph_stroke = 1.5 # Symbol stroke in logical pixels, 0.5 to 16; -1 is one twelfth of the button.
-button_background = false # Show colored backgrounds behind the symbols.
+button_background = true # Show colored backgrounds behind the symbols.
 
-# Optional button palette. Glyph colors also apply when button backgrounds are off.
+# Title bar colors sync from noctalia.toml.
 [colors.title_bar]
-close_glyph = "#EFF0F1FF"
-close_glyph_hover = "#DA4453FF"
-maximize_glyph = "#EFF0F1FF"
-maximize_glyph_hover = "#3DAEE9FF"
-minimize_glyph = "#EFF0F1FF"
-minimize_glyph_hover = "#3DAEE9FF"
 
 # Choose the background color shown if the lock screen takes too long to appear.
 # [colors]
@@ -303,7 +297,7 @@ numlock_toggle = true
 # Magnify the output under the pointer, following it.
 "Mod+Ctrl+WheelUp" = "zoom-in"
 "Mod+Ctrl+WheelDown" = "zoom-out"
-"Mod+W" = { action = "overview-toggle spread", repeat = false }
+"Mod+W" = { action = "spawn sh -c 'if umbriel workspaces | grep -q \"^\\* .*\\[scrolling\\]\"; then umbriel msg overview-toggle; else umbriel msg overview-toggle spread; fi'", repeat = false }
 "Mod+O" = { action = "spawn /home/flo/.config/umbriel/rofi-workspace-windows.py", repeat = false }
 # Optional live window overview, independent of the workspace overview.
 # "Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
@@ -341,6 +335,38 @@ numlock_toggle = true
 "Mod+Shift+7" = "window-move-to-workspace --index 7"
 "Mod+Shift+8" = "window-move-to-workspace --index 8"
 "Mod+Shift+9" = "window-move-to-workspace --index 9"
+
+# Dedicated scrolling workspace
+"Mod+0" = "workspace-switch scroll"
+"Mod+Shift+0" = "window-move-to-workspace scroll"
+
+# Scrolling (Niri-style) navigation, column management, and resizing
+"Mod+Alt+Left" = "window-focus-left"
+"Mod+Alt+Right" = "window-focus-right"
+"Mod+Alt+Up" = "window-focus-up"
+"Mod+Alt+Down" = "window-focus-down"
+"Mod+Home" = "column-focus-first"
+"Mod+End" = "column-focus-last"
+"Mod+WheelUp" = "window-focus-left"
+"Mod+WheelDown" = "window-focus-right"
+"Mod+Shift+Alt+Left" = "column-move-left"
+"Mod+Shift+Alt+Right" = "column-move-right"
+"Mod+Shift+Alt+Up" = "window-move-up"
+"Mod+Shift+Alt+Down" = "window-move-down"
+"Mod+Shift+C" = "column-center"
+"Mod+Shift+WheelUp" = "layout-scroll-left"
+"Mod+Shift+WheelDown" = "layout-scroll-right"
+"Mod+R" = "window-cycle-primary-extent"
+"Mod+Shift+R" = "window-cycle-primary-extent-back"
+"Mod+Minus" = "window-modify-primary-extent -0.05"
+"Mod+Equal" = "window-modify-primary-extent +0.05"
+"Mod+Ctrl+Minus" = "window-modify-secondary-extent -0.05"
+"Mod+Ctrl+Equal" = "window-modify-secondary-extent +0.05"
+"Mod+BracketLeft" = "window-consume-or-expel-left"
+"Mod+BracketRight" = "window-consume-or-expel-right"
+"Mod+Comma" = "window-consume-from-left"
+"Mod+Period" = "window-consume-from-right"
+"Mod+Shift+W" = { action = "column-toggle-tabbed", repeat = false }
 # Scratchpad
 # "Mod+Shift+Space" = { action = "window-move-to-scratchpad general", repeat = false }
 # "Mod+Alt+Space" = { action = "scratchpad-toggle general", repeat = false }
@@ -377,6 +403,13 @@ top = "maximize"
 default_extent_fraction = 0.5
 # Center the window picked in the overview, as column-center would.
 # center_on_overview_select = true
+
+# Dedicated scrolling workspace
+[[workspace]]
+name = "SL"
+layout.mode = "scrolling"
+persistent = true
+order = 100
 
 # A tab group shows one window at a time below a bar of titles, and stacks and
 # resizes like any row of its column. Mod+W tabs the focused window with the
@@ -419,6 +452,7 @@ default_extent_fraction = 0.5
 # moves anything behind them.
 [[window_rule]]
 blur = true
+shadow = false
 
 # Ignore client blur requests for one application and its popups.
 # [[window_rule]]
@@ -443,6 +477,11 @@ default_floating_size_px = { width = 940, height = 640 }
 [[window_rule]]
 match.app_id = "^(firefox|org\\.kde\\.dolphin|code(-url-handler)?|kitty|discord|com\\.discordapp\\.Discord|vesktop|spotify|com\\.spotify\\.Client)$"
 default_maximize = true
+
+[[window_rule]]
+match.app_id = "^([Cc]ode(-url-handler|-oss)?|com\\.microsoft\\.VSCode)$"
+default_maximize = true
+default_scrolling_extent = 1.0
 
 [[window_rule]]
 match.title = "^(Picture-in-Picture|Picture in picture)$"
@@ -509,7 +548,7 @@ default_pinned = true
 
 [[scratchpad]]
 name = "term"
-spawn_when_empty = "kitty"
+spawn_when_empty = "kitty /home/flo/.local/bin/herdr"
 
 # Named scratchpads can launch an application when toggled while empty.
 # [[scratchpad]]
@@ -537,11 +576,13 @@ spawn_when_empty = "kitty"
 # match.app_id = "^firefox$"
 # windowed_fullscreen = true
 
-# Give scratchpad windows their own border colors.
+# Rounded corners and 1px border on scratchpad windows (colors synced from noctalia.toml).
 [[window_rule]]
 match.is_scratchpad = true
-border_color_focused = "#E5C07BFF"
-border_color_unfocused = "#5C4A2AFF"
+border_width = 1
+corner_radius = 12
+# border_color_focused = "#E5C07BFF"
+# border_color_unfocused = "#5C4A2AFF"
 
 # Hide enabled title bars only while a window is maximized to edges.
 # [[window_rule]]
