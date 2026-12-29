@@ -18,8 +18,13 @@ files = ["noctalia.toml"]
 autostart = [
     "noctalia",
     "/usr/libexec/kf6/polkit-kde-authentication-agent-1",
+    "qs -c dhr-launcher",
+    
 ]
 focus_on_activate = false
+
+[environment]
+GTK_USE_PORTAL = "1"
 
 [input.keyboard]
 numlock_toggle = true
@@ -35,11 +40,32 @@ vrr = "always"
 # ==============================================================================
 # Appearance
 # ==============================================================================
+position = [0, 49]
+sdr_transfer = "srgb"
+enabled = false
+
+[output."Lenovo Group Limited R24e UPA74199"]
+position = [1745, 0]
+vrr = "disabled"
+focus_at_startup = true
+scale = 1.0
+mode = "1920x1080@100.001"
+direct_scanout = true
 [appearance]
-border_width = 0
-corner_radius = 0
+border_width = 2
+corner_radius = 8
+
+[appearance.shadow]
+enabled = true
+softness = 12
+offset_x = 0
+offset_y = 4
 
 [appearance.blur]
+enabled = true
+radius = 6
+passes = 3
+noise = 0.02
 
 [appearance.title_bar]
 mode = "on"
@@ -47,22 +73,27 @@ height = 24
 title_align = "center"
 button_position = "right"
 buttons = ["minimize", "maximize", "close"]
-button_size = 16
+button_background = false
+button_size = 18
 button_gap = 6
-button_corner_radius = 8
-button_glyph = "hover"
+button_glyph = "always"
 button_glyph_size = 10
 button_glyph_stroke = 1.5
-button_background = true
 
 [colors.title_bar]
+close_glyph = "#c9d1d9FF"
+close_glyph_hover = "#f85149FF"
+maximize_glyph = "#c9d1d9FF"
+maximize_glyph_hover = "#58a6ffFF"
+minimize_glyph = "#c9d1d9FF"
+minimize_glyph_hover = "#bc8cffFF"
 
 # ==============================================================================
 # Layout
 # ==============================================================================
 [layout]
 mode = "stacking"
-gap = 4
+gap = 0
 extent_presets = [0.333, 0.5, 0.667]
 
 [layout.stacking.drop_zone_actions]
@@ -104,9 +135,9 @@ dim = 0.15
 
 # Applications & Session
 "Mod+Return" = { action = "spawn kitty", repeat = false }
-"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Space" = { action = "spawn qs -c git-l", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
-"Mod+E" = { action = "spawn dolphin", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
@@ -156,7 +187,7 @@ dim = 0.15
 "Mod+Ctrl+WheelUp" = "zoom-in"
 "Mod+Ctrl+WheelDown" = "zoom-out"
 "Mod+W" = { action = "overview-toggle spread", repeat = false }
-"Mod+O" = { action = "spawn /home/flo/.config/umbriel/rofi-workspace-windows.py", repeat = false }
+"Mod+O" = { action = "spawn qs -p /home/flo/.config/quickshell/git-l/windows.qml", repeat = false }
 
 # Workspaces
 "Mod+1" = "workspace-switch --index 1"
@@ -180,6 +211,10 @@ dim = 0.15
 
 # Scratchpad
 "Mod+grave" = { action = "scratchpad-toggle term", repeat = false }
+
+# Displays
+"Mod+F12" = { action = "output-toggle eDP-1", repeat = false }
+"Mod+Shift+F12" = { action = "dpms-on", repeat = false }
 
 # ==============================================================================
 # Scratchpads
@@ -212,10 +247,10 @@ default_floating_size_px = { width = 940, height = 640 }
 
 [[window_rule]]
 match.app_id = "^([Gg]it[Hh]ub[- ]?[Dd]esktop)$"
-default_fullscreen = true
+default_maximize = true
 
 [[window_rule]]
-match.app_id = "^(firefox|org\\.kde\\.dolphin|code(-url-handler)?|kitty|discord|com\\.discordapp\\.Discord|vesktop|spotify|com\\.spotify\\.Client)$"
+match.app_id = "^(firefox|org\\.kde\\.dolphin|(dev\\.noctalia\\.)?luciole|code(-url-handler)?|kitty|discord|com\\.discordapp\\.Discord|vesktop|spotify|com\\.spotify\\.Client)$"
 default_maximize = true
 
 [[window_rule]]
