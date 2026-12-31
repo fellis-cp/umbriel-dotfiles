@@ -157,9 +157,6 @@ Item {
     property bool waiting: true
 
     Component.onCompleted: {
-        // Switched from the other style: the desktop is already darkened.
-        if (launcher.restyled)
-            scrim.opacity = 0.66;
         query = field.text;
         applyQuery();
         field.forceActiveFocus();
@@ -208,13 +205,6 @@ Item {
     ParallelAnimation {
         id: comeIn_
         NumberAnimation {
-            target: scrim
-            property: "opacity"
-            to: 0.66
-            duration: 300
-            easing.type: Easing.OutQuart
-        }
-        NumberAnimation {
             target: stage
             property: "shown"
             to: 1
@@ -225,13 +215,6 @@ Item {
 
     ParallelAnimation {
         id: goOut
-        NumberAnimation {
-            target: scrim
-            property: "opacity"
-            to: 0
-            duration: 260
-            easing.type: Easing.InCubic
-        }
         NumberAnimation {
             target: stage
             property: "shown"

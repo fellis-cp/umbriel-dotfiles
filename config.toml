@@ -18,16 +18,28 @@ files = ["noctalia.toml"]
 autostart = [
     "noctalia",
     "/usr/libexec/kf6/polkit-kde-authentication-agent-1",
-    "qs -c dhr-launcher",
+    "spotify"
     
 ]
 focus_on_activate = false
 
 [environment]
 GTK_USE_PORTAL = "1"
+QT_QPA_PLATFORMTHEME = "kde"
 
 [input.keyboard]
 numlock_toggle = true
+
+[input.cursor]
+follows_focus = true
+
+[input.focus]
+follows_mouse = "off"
+hover_raises = true
+refocus_raises = true
+
+[workspaces]
+back_and_forth = true
 
 # ==============================================================================
 # Output
@@ -37,9 +49,6 @@ mode = "1920x1080@144.002"
 scale = 1.1
 vrr = "always"
 
-# ==============================================================================
-# Appearance
-# ==============================================================================
 position = [0, 49]
 sdr_transfer = "srgb"
 enabled = false
@@ -51,6 +60,10 @@ focus_at_startup = true
 scale = 1.0
 mode = "1920x1080@100.001"
 direct_scanout = true
+
+# ==============================================================================
+# Appearance
+# ==============================================================================
 [appearance]
 border_width = 2
 corner_radius = 8
@@ -93,11 +106,18 @@ minimize_glyph_hover = "#bc8cffFF"
 # ==============================================================================
 [layout]
 mode = "stacking"
-gap = 0
+gap = 4
 extent_presets = [0.333, 0.5, 0.667]
 
 [layout.stacking.drop_zone_actions]
 top = "maximize"
+bottom = "region"
+left = "region"
+right = "region"
+top_left = "region"
+top_right = "region"
+bottom_left = "region"
+bottom_right = "region"
 
 [layout.scrolling]
 default_extent_fraction = 0.5
@@ -135,12 +155,14 @@ dim = 0.15
 
 # Applications & Session
 "Mod+Return" = { action = "spawn kitty", repeat = false }
-"Mod+Space" = { action = "spawn qs -c git-l", repeat = false }
+"Mod+Space" = { action = "spawn qs -c git-l"}
 "Mod+B" = { action = "spawn firefox", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Mod+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Shift+Q" = { action = "window-kill", repeat = false }
+"Mod+Ctrl+R" = { action = "config-reload", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
@@ -166,28 +188,43 @@ dim = 0.15
 "Mod+Backspace" = { action = "window-clear-region", repeat = false }
 "Mod+C" = { action = "window-center", repeat = false }
 "Mod+Tab" = { action = "window-focus-last", repeat = false }
+"Mod+BracketLeft" = { action = "window-focus-previous", repeat = false }
+"Mod+BracketRight" = { action = "window-focus-next", repeat = false }
 "Alt+Tab" = { action = "spawn noctalia msg window-switcher hold workspace", repeat = false }
 "Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold workspace reverse", repeat = false }
 "Mod+Alt+Right" = "window-modify-primary-extent +0.05"
 "Mod+Alt+Left" = "window-modify-primary-extent -0.05"
 "Mod+Alt+Down" = "window-modify-secondary-extent +0.05"
 "Mod+Alt+Up" = "window-modify-secondary-extent -0.05"
+"Mod+R" = { action = "window-cycle-primary-extent", repeat = false }
+"Mod+Shift+R" = { action = "window-cycle-secondary-extent", repeat = false }
+"Mod+Ctrl+Shift+Left" = "window-move-by -40 0"
+"Mod+Ctrl+Shift+Right" = "window-move-by 40 0"
+"Mod+Ctrl+Shift+Up" = "window-move-by 0 -40"
+"Mod+Ctrl+Shift+Down" = "window-move-by 0 40"
+"Mod+Equal" = "window-modify-width-right +0.05"
+"Mod+Minus" = "window-modify-width-right -0.05"
+"Mod+Shift+Equal" = "window-modify-height-down +0.05"
+"Mod+Shift+Minus" = "window-modify-height-down -0.05"
 
 # Window State, Overview & Tools
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
+"Mod+V" = { action = "window-toggle-floating", repeat = false }
 "Mod+Page_Down" = { action = "window-minimize", repeat = false }
 "Mod+Shift+Page_Down" = { action = "window-restore-minimized", repeat = false }
 "Mod+D" = { action = "workspace-toggle-show-desktop", repeat = false }
-"Mod+A" = { action = "workspace-arrange dwindle", repeat = false }
+"Mod+Shift+A" = { action = "spawn /home/flo/.config/umbriel/toggle-layout.py", repeat = false }
 "Mod+slash" = { action = "cheatsheet-toggle", repeat = false }
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+Page_Up" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Ctrl+F" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
 "Mod+Ctrl+WheelUp" = "zoom-in"
 "Mod+Ctrl+WheelDown" = "zoom-out"
 "Mod+W" = { action = "overview-toggle spread", repeat = false }
-"Mod+O" = { action = "spawn qs -p /home/flo/.config/quickshell/git-l/windows.qml", repeat = false }
+"Mod+Shift+W" = { action = "overview-toggle", repeat = false }
+"Mod+O" = { action = "spawn /home/flo/.config/umbriel/rofi-workspace-windows.py", repeat = false }
 
 # Workspaces
 "Mod+1" = "workspace-switch --index 1"
@@ -208,11 +245,21 @@ dim = 0.15
 "Mod+Shift+7" = "window-move-to-workspace --index 7"
 "Mod+Shift+8" = "window-move-to-workspace --index 8"
 "Mod+Shift+9" = "window-move-to-workspace --index 9"
+"Mod+Ctrl+Up" = { action = "workspace-previous", repeat = false }
+"Mod+Ctrl+Down" = { action = "workspace-next", repeat = false }
+"Mod+Ctrl+Shift+Page_Up" = { action = "window-move-to-workspace-silent-previous", repeat = false }
+"Mod+Ctrl+Shift+Page_Down" = { action = "window-move-to-workspace-silent-next", repeat = false }
 
 # Scratchpad
 "Mod+grave" = { action = "scratchpad-toggle term", repeat = false }
+"Mod+Shift+grave" = { action = "window-toggle-scratchpad term", repeat = false }
 
 # Displays
+"Mod+Period" = { action = "output-focus-next", repeat = false }
+"Mod+Comma" = { action = "output-focus-previous", repeat = false }
+"Mod+Shift+Period" = { action = "window-move-to-output-next", repeat = false }
+"Mod+Shift+Comma" = { action = "window-move-to-output-previous", repeat = false }
+"Mod+Ctrl+Period" = { action = "workspace-move-to-output-next", repeat = false }
 "Mod+F12" = { action = "output-toggle eDP-1", repeat = false }
 "Mod+Shift+F12" = { action = "dpms-on", repeat = false }
 
@@ -222,6 +269,7 @@ dim = 0.15
 [[scratchpad]]
 name = "term"
 spawn_when_empty = "kitty /home/flo/.local/bin/herdr"
+
 
 # ==============================================================================
 # Window Rules
@@ -247,6 +295,11 @@ default_floating_size_px = { width = 940, height = 640 }
 
 [[window_rule]]
 match.app_id = "^([Gg]it[Hh]ub[- ]?[Dd]esktop)$"
+default_maximize = true
+
+
+[[window_rule]]
+match.app_id = ["^obsidian$"]
 default_maximize = true
 
 [[window_rule]]
