@@ -231,7 +231,7 @@ Item {
         id: scrim
         anchors.fill: parent
         color: Colors.scrim
-        opacity: 0
+        opacity: stage.shown * 0.65
     }
 
     // A click on nothing closes; the wheel is the scene's.
